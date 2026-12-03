@@ -21,20 +21,14 @@
 ## Hướng dẫn cài đặt & chạy Local
 
 ### Cách 1: Chạy bằng Docker Compose (Khuyên dùng)
-1. Đảm bảo máy đã cài đặt Docker Desktop.
-2. Tạo file .env trong backend/ và frontend/ theo thông số môi trường local của bạn.
-3. Tại thư mục gốc dự án, chạy lệnh: docker-compose up --build
+1. Đảm bảo máy đã cài đặt **Docker Desktop**.
+2. Tạo file `.env` trong `backend/` và `frontend/` theo thông số môi trường local của bạn.
+3. Tại thư mục gốc dự án, mở Terminal và chạy:
+   `docker-compose up --build`
 
 ### Cách 2: Chạy thủ công từng phần
-1. Khởi chạy Backend (FastAPI):
-   cd backend
-   python -m venv venv
-   venv\Scripts\activate
-   pip install -r requirements.txt
-   uvicorn main:app --reload
-   (Tài liệu API / Swagger UI khả dụng tại: http://127.0.0.1:8000/docs)
-
-2. Khởi chạy Frontend (React + Vite):
-   cd frontend
-   npm install
-   npm run dev
+1. **Khởi chạy Backend (FastAPI):** Mở Terminal, di chuyển vào thư mục `backend` (`cd backend`), kích hoạt môi trường ảo (`venv\Scripts\activate`), cài thư viện (`pip install -r requirements.txt`) và chạy server:
+   `uvicorn main:app --reload`
+   *(Sau khi server chạy thành công, mở tài liệu API Swagger UI tại địa chỉ local: `http://127.0.0.1:8000/docs`)*
+2. **Khởi chạy Frontend (React + Vite):** Mở Terminal mới, di chuyển vào thư mục `frontend` (`cd frontend`), cài gói (`npm install`) và khởi chạy:
+   `npm run dev`
