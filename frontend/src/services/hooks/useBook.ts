@@ -19,6 +19,8 @@ import {
 // 6. Constants
 import { querykey } from "@/constants/query-key";
 
+// ==================== HOOK LẤY DANH SÁCH SÁCH ====================
+// Nhiệm vụ: Lấy toàn bộ danh sách sách từ server bằng React Query
 export const useGetAllBook = () => {
   const navigate = useNavigate();
   return useQuery<TBookRes[], Error>({
@@ -37,6 +39,8 @@ export const useGetAllBook = () => {
   });
 };
 
+// ==================== HOOK TẠO SÁCH MỚI ====================
+// Nhiệm vụ: Xử lý tạo sách mới, hiển thị toast và làm mới danh sách
 export const useCreateBook = () => {
   const queryClient = useQueryClient();
   const { setToastAlert } = useToast();
@@ -77,6 +81,8 @@ export const useCreateBook = () => {
   });
 };
 
+// ==================== HOOK CẬP NHẬT SÁCH ====================
+// Nhiệm vụ: Xử lý cập nhật sách, hiển thị toast và làm mới danh sách
 export const useUpdateBook = () => {
   const queryClient = useQueryClient();
   const { setToastAlert } = useToast();

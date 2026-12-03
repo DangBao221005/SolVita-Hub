@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -18,6 +17,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
+// Import các hook xử lý sách và thể loại
 import { useCreateBook, useUpdateBook, useGetAllBook } from "@/services/hooks/useBook";
 import { useGetAllCategory } from "@/services/hooks/useCategory";
 import type { TBookRes } from "@/types/book";
@@ -27,7 +28,6 @@ interface BookModalProps {
   onClose: () => void;
   book?: TBookRes | null;
   mode: "create" | "edit";
-  trigger?: React.ReactNode;
 }
 
 export const BookModal: React.FC<BookModalProps> = ({
@@ -36,6 +36,9 @@ export const BookModal: React.FC<BookModalProps> = ({
   book,
   mode,
 }) => {
+
+  // ==================== STATE CỦA FORM ====================
+  // Nhiệm vụ: Lưu dữ liệu form và lỗi validation
   const [formData, setFormData] = useState({
     title: "",
     author: "",
@@ -43,6 +46,7 @@ export const BookModal: React.FC<BookModalProps> = ({
     quantity: "",
     category_id: "",
   });
+
   const [errors, setErrors] = useState<{
     title?: string;
     author?: string;
@@ -51,6 +55,8 @@ export const BookModal: React.FC<BookModalProps> = ({
     category_id?: string;
   }>({});
 
+  // ==================== HOOKS VÀ MUTATIONS ====================
+  // Nhiệm vụ: Khởi tạo mutation để tạo/sửa sách và lấy dữ liệu cần thiết
   const createBookMutation = useCreateBook();
   const updateBookMutation = useUpdateBook();
   
@@ -58,6 +64,8 @@ export const BookModal: React.FC<BookModalProps> = ({
   const { data: allBooks = [] } = useGetAllBook();
   const { data: categories = [], isLoading: categoriesLoading } = useGetAllCategory();
 
+  // ==================== USEEFFECT ĐỔ DỮ LIỆU ====================
+  // Nhiệm vụ: Khi modal mở, đổ dữ liệu nếu sửa hoặc reset nếu thêm mới
   useEffect(() => {
     if (isOpen) {
       if (mode === "edit" && book) {
@@ -81,6 +89,8 @@ export const BookModal: React.FC<BookModalProps> = ({
     }
   }, [isOpen, mode, book]);
 
+  // ==================== VALIDATE FORM ====================
+  // Nhiệm vụ: Kiểm tra toàn bộ form có hợp lệ không trước khi submit
   const validateForm = () => {
     const newErrors: typeof errors = {};
 
@@ -91,16 +101,12 @@ export const BookModal: React.FC<BookModalProps> = ({
       newErrors.title = "Tên sách phải có ít nhất 2 ký tự";
     }
 
-    if (!formData.author.trim()) {
-      newErrors.author = "Vui lòng nhập tên tác giả";
-    }
-
     // --- LOGIC KIỂM TRA TRÙNG LẶP (CÁCH 1) ---
     const isDuplicate = allBooks.some(
       (b) =>
         b.title.toLowerCase().trim() === formData.title.toLowerCase().trim() &&
         b.author.toLowerCase().trim() === formData.author.toLowerCase().trim() &&
-        (mode === "create" || b.id !== book?.id) // Nếu đang Edit thì không tự check chính nó
+        (mode === "create" || b.id !== book?.id)
     );
 
     if (isDuplicate) {
@@ -136,6 +142,8 @@ export const BookModal: React.FC<BookModalProps> = ({
     return Object.keys(newErrors).length === 0;
   };
 
+  // ==================== HANDLE SUBMIT ====================
+  // Nhiệm vụ: Xử lý khi người dùng nhấn nút lưu (thêm hoặc sửa sách)
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -165,6 +173,8 @@ export const BookModal: React.FC<BookModalProps> = ({
     }
   };
 
+  // ==================== HANDLE INPUT CHANGE ====================
+  // Nhiệm vụ: Cập nhật giá trị khi người dùng gõ vào input và xóa lỗi
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -173,6 +183,8 @@ export const BookModal: React.FC<BookModalProps> = ({
     }
   };
 
+  // ==================== HANDLE SELECT CHANGE ====================
+  // Nhiệm vụ: Cập nhật thể loại khi chọn từ dropdown và xóa lỗi
   const handleSelectChange = (value: string) => {
     setFormData((prev) => ({ ...prev, category_id: value }));
     if (errors.category_id) {
@@ -180,6 +192,8 @@ export const BookModal: React.FC<BookModalProps> = ({
     }
   };
 
+  // ==================== KIỂM TRA ĐANG LOADING ====================
+  // Nhiệm vụ: Kiểm tra đang gửi API để disable nút và input
   const isLoading = createBookMutation.isPending || updateBookMutation.isPending;
 
   return (
