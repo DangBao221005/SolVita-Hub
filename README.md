@@ -11,24 +11,31 @@
 ## Công nghệ sử dụng
 - Frontend: React, TypeScript, Vite, Tailwind CSS, shadcn/ui (components.json)
 - Backend: Python, FastAPI, Pydantic, SQLAlchemy, JWT / OAuth2, Bcrypt
-- Database & DevOps: MySQL (library_db), Docker, Docker Compose (docker-compose.yml)
+- Database & DevOps: PostgreSQL 16 (library_db), Docker, Docker Compose (docker-compose.yml)
 
 ## Cấu trúc thư mục
 - backend/: config/, core/, models/, routes/, schemas/, services/, main.py, requirements.txt
 - frontend/: public/, src/, components.json, vite.config.ts
-- docker-compose.yml: Cấu hình khởi chạy đa container
+- docker-compose.yml: Cấu hình khởi chạy container cơ sở dữ liệu PostgreSQL
 
 ## Hướng dẫn cài đặt & chạy Local
 
-### Cách 1: Chạy bằng Docker Compose (Khuyên dùng)
-1. Đảm bảo máy đã cài đặt **Docker Desktop**.
+### Bước 1: Khởi chạy Database (PostgreSQL) bằng Docker Compose
+1. Đảm bảo đã cài đặt và mở **Docker Desktop**.
 2. Tạo file `.env` trong `backend/` và `frontend/` theo thông số môi trường local của bạn.
 3. Tại thư mục gốc dự án, mở Terminal và chạy:
-   `docker-compose up --build`
+   `docker compose up -d`
 
-### Cách 2: Chạy thủ công từng phần
-1. **Khởi chạy Backend (FastAPI):** Mở Terminal, di chuyển vào thư mục `backend` (`cd backend`), kích hoạt môi trường ảo (`venv\Scripts\activate`), cài thư viện (`pip install -r requirements.txt`) và chạy server:
-   `uvicorn main:app --reload`
-   *(Sau khi server chạy thành công, mở tài liệu API Swagger UI tại địa chỉ local: `http://127.0.0.1:8000/docs`)*
-2. **Khởi chạy Frontend (React + Vite):** Mở Terminal mới, di chuyển vào thư mục `frontend` (`cd frontend`), cài gói (`npm install`) và khởi chạy:
+### Bước 2: Khởi chạy Backend (FastAPI)
+1. Di chuyển vào thư mục `backend` (`cd backend`) và kích hoạt môi trường ảo (`.\venv\Scripts\Activate.ps1`).
+2. Cài đặt thư viện (nếu chạy lần đầu): `python -m pip install -r requirements.txt`
+3. Chạy server:
+   `python -m uvicorn main:app --reload`
+   *(Tài liệu API Swagger UI: `http://127.0.0.1:8000/docs`)*
+
+### Bước 3: Khởi chạy Frontend (React + Vite)
+1. Mở Terminal mới, di chuyển vào thư mục `frontend` (`cd frontend`).
+2. Cài gói (nếu chạy lần đầu): `npm install`
+3. Khởi chạy ứng dụng:
    `npm run dev`
+   *(Truy cập giao diện web tại: `http://localhost:5173/library`)*
